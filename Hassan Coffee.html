@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hassan Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF6;--ink:#2A1F1A;--muted:#6B5D54;--board:#1F3A5F;--board-ink:#F6F2E8;--accent:#F2D16B;--line:#E4DED2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15110F;--ink:#F3EDE4;--muted:#B5A89C;--board:#1B2F4D;--board-ink:#F6F2E8;--accent:#F2D16B;--line:#2E2723}}
+:root[data-theme="dark"]{--bg:#15110F;--ink:#F3EDE4;--muted:#B5A89C;--board:#1B2F4D;--board-ink:#F6F2E8;--accent:#F2D16B;--line:#2E2723}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none}
+nav a:not(.logo){font-size:.95rem;text-decoration:none;font-weight:600}
+.hero{display:grid;gap:28px;padding:24px 0 56px}
+.hero h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.hero p{max-width:46ch;color:var(--muted);margin:16px 0 0}
+.board{background:var(--board);color:var(--board-ink);border-radius:6px;padding:22px;border:6px solid var(--ink)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{font:inherit;font-weight:600;background:transparent;color:var(--board-ink);border:1.5px solid var(--board-ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#2A1F1A;border-color:var(--accent)}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(246,242,232,.35)}
+.board li:last-child{border:0}
+.board .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.2rem}
+.board .d{font-size:.85rem;opacity:.75;display:block;font-family:"Instrument Sans",sans-serif;font-weight:400}
+.board .dots{flex:1;border-bottom:2px dotted rgba(246,242,232,.35);transform:translateY(-4px)}
+.board .p{font-weight:600;color:var(--accent)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.two{display:grid;gap:28px}
+.two p{margin:0 0 12px;max-width:60ch}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
+dt{font-weight:600}dd{margin:0;color:var(--muted)}
+.btn{display:inline-block;margin-top:14px;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr 1fr;align-items:center}.two{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#top">Hassan Coffee</a><a href="#visit">Visit us</a></nav>
+<header class="hero" id="top">
+<div>
+<h1>Good coffee, before the day starts.</h1>
+<p>Small-batch beans, roasted every week and brewed to order. Come in for a cup, stay for the quiet corner.</p>
+<a class="btn" href="#visit">Find the shop</a>
+</div>
+<div class="board" aria-label="Menu">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="hot">Hot</button>
+<button role="tab" aria-selected="false" data-t="cold">Cold</button>
+<button role="tab" aria-selected="false" data-t="bites">Bites</button>
+</div>
+<ul id="menu"></ul>
+</div>
+</header>
+
+<section id="about">
+<div class="two">
+<h2>Roasted nearby, poured here.</h2>
+<div>
+<p>We buy from small estates and roast in small batches, so every bag is fresh. Nothing sits on a shelf for months.</p>
+<p>Bring a book, bring a friend, or take a cup to go. Beans are available to buy by the 250 g pack.</p>
+</div>
+</div>
+</section>
+
+<section id="visit">
+<div class="two">
+<h2>Visit us</h2>
+<div>
+<dl>
+<dt>Mon–Fri</dt><dd>7:30 am – 9 pm</dd>
+<dt>Sat–Sun</dt><dd>8 am – 10 pm</dd>
+<dt>Address</dt><dd>12 Market Road, Your City, Pakistan</dd>
+<dt>Phone</dt><dd>+92 300 1234567</dd>
+</dl>
+</div>
+</div>
+</section>
+<footer>© Hassan Coffee. All rights reserved.</footer>
+</div>
+<script>
+var M={hot:[["Espresso","Double shot","350"],["Cappuccino","Steamed milk, thick foam","550"],["Filter coffee","Classic drip","400"],["Flat white","Silky and strong","600"]],
+cold:[["Cold brew","Steeped 18 hours","650"],["Iced latte","Espresso over milk and ice","600"],["Coffee tonic","Espresso, tonic, orange peel","700"]],
+bites:[["Butter croissant","Baked each morning","450"],["Banana bread","With a little cinnamon","400"],["Cheese toastie","Sourdough, two cheeses","650"]]};
+var ul=document.getElementById("menu");
+function show(k){ul.innerHTML=M[k].map(function(i){return '<li><span class="n">'+i[0]+'<span class="d">'+i[1]+'</span></span><span class="dots"></span><span class="p">Rs '+i[2]+'</span></li>'}).join("");
+document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===k)})}
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t)})});
+show("hot");
+</script>
+</body>
+</html>
